@@ -1,0 +1,90 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph $G^k$ has the same vertices as $G$ and joins two distinct vertices if their distance in $G$ is at most $k$.",
+      "id": "distance-power",
+      "lean_fragment": "noncomputable def GraphPowerForcing.power {V : Type} (G : SimpleGraph V) (t : ℕ) :\n    SimpleGraph V where\n  Adj u v := u ≠ v ∧ G.edist u v ≤ t\n  symm := ⟨fun _ _ h => ⟨h.1.symm, G.edist_comm.le.trans h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The zero forcing number $Z(H)$ is the least number of initially black vertices from which all vertices of $H$ can be colored black by repeatedly letting a black vertex force its unique white neighbor.",
+      "id": "ordinary-zero-forcing",
+      "lean_fragment": "def GraphPowerForcing.canForce {V : Type} (G : SimpleGraph V)\n    (black : Finset V) (u v : V) : Prop :=\n  u ∈ black ∧ v ∉ black ∧ G.Adj u v ∧\n    ∀ w : V, G.Adj u w → w ∉ black → w = v\n\n/-- A finite sequence of forces can turn every vertex black. -/\ninductive GraphPowerForcing.Fills {V : Type} [Fintype V]\n    (G : SimpleGraph V) : Finset V → Prop\n  | full : GraphPowerForcing.Fills G Finset.univ\n  | step {black : Finset V} {u v : V} :\n      (force : GraphPowerForcing.canForce G black u v) →\n      GraphPowerForcing.Fills G (Finset.cons v black force.2.1) → GraphPowerForcing.Fills G black\n\n/-- The minimum cardinality of a zero forcing set. -/\nnoncomputable def GraphPowerForcing.number {V : Type} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  sInf {n : ℕ | ∃ black : Finset V, black.card = n ∧ GraphPowerForcing.Fills G black}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$Z(G^{t+1})\\le 2Z(G^t)-1.$$",
+      "id": "successive-power-inequality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (t : ℕ), 1 ≤ t →\n    (GraphPowerForcing.number (GraphPowerForcing.power G (t + 1)) : ℤ) ≤\n      2 * (GraphPowerForcing.number (GraphPowerForcing.power G t) : ℤ) - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-6954608ac707528edac4f7becd0ce17334ae2d2b",
+  "reading": {
+    "en": {
+      "contribution": "Equation (2) fixes a universal comparison for two consecutive powers of the same graph. The graph in Figure 1 has zero forcing number two and square minimum degree five, so its square has zero forcing number at least five.",
+      "credit": "The paper credits the automated conjecturing program TxGraffiti through reference [20], R. Davila’s 2025 private communication. Aida Abiad, Mary Flagg, Sina Ghasemi Nezhad and Sjanne Zeijlemaker give the counterexample in the 2026 preprint. They cite the AIM Minimum Rank – Special Graphs Work Group for the degree bound.",
+      "motivation": "Graph powers enlarge the neighborhood used by the zero forcing rule. The candidate inequality asks how much the ordinary zero forcing number can increase in one step.",
+      "statement": "Decide whether every finite simple undirected graph $G$ and every positive integer $t$ satisfy\n\n$$Z(G^{t+1})\\le 2Z(G^t)-1.$$\n\nThe graph $G^k$ has the same vertices as $G$ and joins two distinct vertices if their distance in $G$ is at most $k$. The zero forcing number $Z(H)$ is the least number of initially black vertices from which all vertices of $H$ can be colored black by repeatedly letting a black vertex force its unique white neighbor.",
+      "title": "The TxGraffiti conjecture on the zero forcing numbers of consecutive graph powers"
+    },
+    "zh": {
+      "contribution": "式 (2) 对同一张图的相邻两次幂提出普遍上界。图 1 的原图零迫数为 2，平方图最小度为 5，因此平方图的零迫数至少为 5。",
+      "credit": "论文通过文献 [20] 所记 R. Davila 于 2025 年的私人通信，将候选不等式归于自动猜想程序 TxGraffiti。Aida Abiad、Mary Flagg、Sina Ghasemi Nezhad 和 Sjanne Zeijlemaker 在 2026 年预印本中给出反例。最小度下界引自 AIM Minimum Rank – Special Graphs Work Group。",
+      "motivation": "图取幂会扩大零迫规则使用的邻域。候选不等式询问普通零迫数在指数增加一步时能增长多少。",
+      "statement": "判断下列不等式是否对每个有限无向简单图 $G$ 和每个正整数 $t$ 成立。\n\n$$Z(G^{t+1})\\le 2Z(G^t)-1.$$\n\n图 $G^k$ 与 $G$ 有相同的顶点集，两个不同顶点相邻当且仅当它们在 $G$ 中的距离至多为 $k$。图 $H$ 的零迫数 $Z(H)$ 是使全图最终染黑所需的最少初始黑色顶点数。每一步可由一个黑色顶点将其唯一的白色邻点染黑。",
+      "title": "TxGraffiti 关于相邻图幂零迫数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-003429-BA1B-txgraffiti-successive-graph-power-zero-forcing",
+  "review_scope": {
+    "boundary_cases": "The first admissible exponent is t = 1. Distinct components have infinite extended distance. Powers have no loops. If empty graphs are admitted, their zero forcing number is zero and the integer expression is defined. The source’s counterexample is connected and nonempty.",
+    "correspondence": {
+      "conclusion": "For the same G and each eligible t the number for the (t+1)-st power is at most twice the number for the t-th power minus one. Both zero forcing numbers are cast to integers before the subtraction.",
+      "correspondence": "The three clauses map the two definitions, the universal domains, and the exact inequality between the two consecutive powers to the frozen Lean target.",
+      "definitions": "Sections 1–2 specify the distance power and ordinary zero forcing. The frozen definitions use Mathlib extended distance, the inductive closure under the unique-white-neighbor rule, and the minimum size among sets that fill all vertices.",
+      "hypotheses": "The two language versions require a finite undirected simple graph and a positive integer exponent. Lean has a Fintype vertex set, SimpleGraph, and 1 ≤ t. Every finite simple graph has such a representative under relabeling.",
+      "reviewer": "site-review-AcPhbsdB05gu4Us7FXeie_DL1x3_eZrJ-yu0oyWSicU",
+      "scope": "The target is the equation (2) candidate as reproduced by the paper. The same paper gives an explicit counterexample at t = 1. Conjectures 10 and 12 concern equal-legged spiders and Cartesian grids with different equality conclusions.",
+      "source_statement": "Abiad, Flagg, Ghasemi Nezhad and Zeijlemaker, The Zero Forcing Number of Graph Powers, arXiv:2610.03892v1, §3, equation (2), p. 5. Figure 1 and the following paragraph give the negative answer in the same version."
+    },
+    "dependencies": "The target imports Mathlib. Sections 1 and 2 supply the graph-power and zero forcing definitions. The Figure 1 argument uses the minimum-degree lower bound credited in §2 to reference [4].",
+    "domains": "Finite vertex sets up to relabeling, undirected loopless simple graphs, positive natural exponents, and integer arithmetic for the inequality.",
+    "nonvacuity": "The ten-vertex graph in Figure 1 is a finite simple graph and t = 1 is admissible. Taking the whole vertex set black always gives an attainable cardinality in the zero forcing minimum.",
+    "preparer": "site-publication-6954608ac707528edac4f7becd0ce17334ae2d2b",
+    "reviewer": "site-review-AcPhbsdB05gu4Us7FXeie_DL1x3_eZrJ-yu0oyWSicU",
+    "source_sha256": "a98e12feb3451d91c2785bfecd061f28d161129fc367a6be21617f9da8fe8424",
+    "target_digest": "97ccbfc8b303df35159b001f9b675cf02634eb8787d0f3e47078e660b1970414"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aida Abiad",
+      "Mary Flagg",
+      "Sina Ghasemi Nezhad",
+      "Sjanne Zeijlemaker"
+    ],
+    "locator": "arXiv:2610.03892v1, §3, p. 5, equation (2), Figure 1 and the paragraph following the figure. See §2, pp. 2–3, for definitions and the degree bound, and reference [20] for the TxGraffiti attribution.",
+    "path": "README.md",
+    "prior_credit": "The paper credits the TxGraffiti automated conjecturing program through R. Davila’s 2025 private communication. Abiad, Flagg, Ghasemi Nezhad and Zeijlemaker disprove the universal inequality at t = 1 using the graph in Figure 1. They give Z(G) = 2 and minimum degree 5 in G², so Z(G²) ≥ 5 > 3 by the minimum-degree lower bound for zero forcing, which they cite to the AIM Minimum Rank – Special Graphs Work Group [4].",
+    "revision": "6954608ac707528edac4f7becd0ce17334ae2d2b",
+    "sha256": "a98e12feb3451d91c2785bfecd061f28d161129fc367a6be21617f9da8fe8424"
+  },
+  "source_digest": "a98e12feb3451d91c2785bfecd061f28d161129fc367a6be21617f9da8fe8424",
+  "sources": {
+    "README.md": {
+      "sha256": "a98e12feb3451d91c2785bfecd061f28d161129fc367a6be21617f9da8fe8424"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Graph power joins distinct vertices at distance at most the exponent.\nExtended distance is infinite between different components. -/\nnoncomputable def GraphPowerForcing.power {V : Type} (G : SimpleGraph V) (t : ℕ) :\n    SimpleGraph V where\n  Adj u v := u ≠ v ∧ G.edist u v ≤ t\n  symm := ⟨fun _ _ h => ⟨h.1.symm, G.edist_comm.le.trans h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- A black vertex can force its unique white neighbor. -/\ndef GraphPowerForcing.canForce {V : Type} (G : SimpleGraph V)\n    (black : Finset V) (u v : V) : Prop :=\n  u ∈ black ∧ v ∉ black ∧ G.Adj u v ∧\n    ∀ w : V, G.Adj u w → w ∉ black → w = v\n\n/-- A finite sequence of forces can turn every vertex black. -/\ninductive GraphPowerForcing.Fills {V : Type} [Fintype V]\n    (G : SimpleGraph V) : Finset V → Prop\n  | full : GraphPowerForcing.Fills G Finset.univ\n  | step {black : Finset V} {u v : V} :\n      (force : GraphPowerForcing.canForce G black u v) →\n      GraphPowerForcing.Fills G (Finset.cons v black force.2.1) → GraphPowerForcing.Fills G black\n\n/-- The minimum cardinality of a zero forcing set. -/\nnoncomputable def GraphPowerForcing.number {V : Type} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  sInf {n : ℕ | ∃ black : Finset V, black.card = n ∧ GraphPowerForcing.Fills G black}\n\n/-- The TxGraffiti conjecture as restated in arXiv:2610.03892v1, equation (2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (t : ℕ), 1 ≤ t →\n    (GraphPowerForcing.number (GraphPowerForcing.power G (t + 1)) : ℤ) ≤\n      2 * (GraphPowerForcing.number (GraphPowerForcing.power G t) : ℤ) - 1\n",
+    "state": "preparing",
+    "target_digest": "97ccbfc8b303df35159b001f9b675cf02634eb8787d0f3e47078e660b1970414"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Infinity is greater than each finite exponent. Equal vertices are excluded, and power G 1 has the adjacency of G.",
+      "clause": "distance-power",
+      "conclusion": "The powered graph preserves the vertex type and adds an edge exactly for distinct vertices at distance at most the exponent.",
+      "definitions": "Extended graph distance is the shortest-path length when a path exists and infinity otherwise. The test u ≠ v implements the lower bound of one for adjacent pairs in §2.",
+      "dependencies": "Uses Mathlib SimpleGraph.edist, edist_comm and the order on extended natural distances.",
+      "hypotheses": "SimpleGraph gives symmetric loopless adjacency. The final conjecture only calls power at positive exponents.",
+      "nonvacuity": "The source graph in Figure 1 has edges and pairs at distance two.",
+      "quantifiers": "Adjacency is tested for each pair of vertices of the same base graph and at each input exponent.",
+      "scope_and_credit": "The graph-power definition appears in §§1–2 of the fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full set succeeds in zero steps. Isolated vertices must be initially black because they cannot be targets of forces.",
+      "clause": "ordinary-zero-forcing",
+      "conclusion": "The sInf of the nonempty set of attainable natural cardinalities is its minimum, giving Z.",
+      "definitions": "canForce requires a black source, a white adjacent target, and uniqueness among white neighbors. Fills repeatedly adds the forced vertex until the set is full.",
+      "dependencies": "Uses Finset membership, cons, cardinality, and the natural-number infimum.",
+      "hypotheses": "Fintype supplies the full finite vertex set. Each legal step adds a single previously white vertex.",
+      "nonvacuity": "The full set is always a witness. In Figure 1 the authors give Z(G) = 2, and the formal construction uses the two leftmost vertices.",
+      "quantifiers": "A legal step tests every white neighbor of the black forcing vertex, and the minimum ranges over all attainable initial cardinalities.",
+      "scope_and_credit": "This is the ordinary zero forcing rule and number in §2. The text separately defines the positive semidefinite variant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold includes t = 1. With empty vertex set the values are zero and the right side is −1. Figure 1 supplies a nonempty witness.",
+      "clause": "successive-power-inequality",
+      "conclusion": "The conclusion is Z(G^(t+1)) ≤ 2 Z(G^t) − 1, in the displayed direction.",
+      "definitions": "Both instances of Z use GraphPowerForcing.number applied to GraphPowerForcing.power. Casts to ℤ preserve the integer subtraction in equation (2).",
+      "dependencies": "Uses the two audited definitions and integer arithmetic.",
+      "hypotheses": "The paper imposes no connectivity or diameter condition on equation (2). The finite graph and positive exponent in the manuscript agree with its conventions.",
+      "nonvacuity": "At t = 1 the Figure 1 graph gives Z(G) = 2 and Z(G²) ≥ 5 > 3.",
+      "quantifiers": "For every finite simple graph G and every t : ℕ satisfying 1 ≤ t, the inequality compares powers t and t+1 of that G.",
+      "scope_and_credit": "§3, equation (2) credits TxGraffiti via reference [20]. Figure 1 and the following paragraph credit Abiad, Flagg, Ghasemi Nezhad and Zeijlemaker with its refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "423c15f6721dc466eedd49681d90e16c78b474950e2993e672f900f30e46acaf",
+  "repository": "lean4human/L4H-20261209-003429-BA1B-txgraffiti-successive-graph-power-zero-forcing",
+  "reviewer_operation": "site-review-AcPhbsdB05gu4Us7FXeie_DL1x3_eZrJ-yu0oyWSicU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation (2) is a single candidate inequality. Its two uses of Z, common base graph, consecutive exponents, and coefficient and subtraction are all present in the target. The paper supplies the general power and ordinary forcing conventions in §§1–2. The manuscript credits TxGraffiti via the cited private communication, and the publication credits the four paper authors for the written negative answer at Figure 1.",
+  "source_digest": "a98e12feb3451d91c2785bfecd061f28d161129fc367a6be21617f9da8fe8424",
+  "target_id": "proposition"
+}
