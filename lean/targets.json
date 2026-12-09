@@ -24,6 +24,30 @@
           "value": "图 1 表明，连通图取平方后，零迫数可以从 2 增至至少 5，超过猜想对相邻图幂给出的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible exponent is t = 1. Distinct components have infinite extended distance. Powers have no loops. If empty graphs are admitted, their zero forcing number is zero and the integer expression is defined. The source’s counterexample is connected and nonempty.",
+        "correspondence": {
+          "conclusion": "For the same G and each eligible t the number for the (t+1)-st power is at most twice the number for the t-th power minus one. Both zero forcing numbers are cast to integers before the subtraction.",
+          "correspondence": "The three clauses map the two definitions, the universal domains, and the exact inequality between the two consecutive powers to the frozen Lean target.",
+          "definitions": "Sections 1–2 specify the distance power and ordinary zero forcing. The frozen definitions use Mathlib extended distance, the inductive closure under the unique-white-neighbor rule, and the minimum size among sets that fill all vertices.",
+          "hypotheses": "The two language versions require a finite undirected simple graph and a positive integer exponent. Lean has a Fintype vertex set, SimpleGraph, and 1 ≤ t. Every finite simple graph has such a representative under relabeling.",
+          "reviewer": "site-review-AcPhbsdB05gu4Us7FXeie_DL1x3_eZrJ-yu0oyWSicU",
+          "scope": "The target is the equation (2) candidate as reproduced by the paper. The same paper gives an explicit counterexample at t = 1. Conjectures 10 and 12 concern equal-legged spiders and Cartesian grids with different equality conclusions.",
+          "source_statement": "Abiad, Flagg, Ghasemi Nezhad and Zeijlemaker, The Zero Forcing Number of Graph Powers, arXiv:2610.03892v1, §3, equation (2), p. 5. Figure 1 and the following paragraph give the negative answer in the same version."
+        },
+        "dependencies": "The target imports Mathlib. Sections 1 and 2 supply the graph-power and zero forcing definitions. The Figure 1 argument uses the minimum-degree lower bound credited in §2 to reference [4].",
+        "domains": "Finite vertex sets up to relabeling, undirected loopless simple graphs, positive natural exponents, and integer arithmetic for the inequality.",
+        "evidence": {
+          "audit_sha256": "4a3991bf75e66a99837ebd9ac8d2c816e10e9bbffcd6c01da1040eaa364d40e3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "423c15f6721dc466eedd49681d90e16c78b474950e2993e672f900f30e46acaf"
+        },
+        "nonvacuity": "The ten-vertex graph in Figure 1 is a finite simple graph and t = 1 is admissible. Taking the whole vertex set black always gives an attainable cardinality in the zero forcing minimum.",
+        "preparer": "site-publication-6954608ac707528edac4f7becd0ce17334ae2d2b",
+        "reviewer": "site-review-AcPhbsdB05gu4Us7FXeie_DL1x3_eZrJ-yu0oyWSicU",
+        "source_sha256": "a98e12feb3451d91c2785bfecd061f28d161129fc367a6be21617f9da8fe8424",
+        "target_digest": "97ccbfc8b303df35159b001f9b675cf02634eb8787d0f3e47078e660b1970414"
+      },
       "source": {
         "authors": [
           "Aida Abiad",
@@ -37,7 +61,7 @@
         "revision": "6954608ac707528edac4f7becd0ce17334ae2d2b",
         "sha256": "a98e12feb3451d91c2785bfecd061f28d161129fc367a6be21617f9da8fe8424"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "97ccbfc8b303df35159b001f9b675cf02634eb8787d0f3e47078e660b1970414"
     }
   }
