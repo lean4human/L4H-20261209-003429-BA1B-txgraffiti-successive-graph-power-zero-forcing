@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-003429-BA1B-txgraffiti-successive-graph-power-zero-forcing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Decide whether every finite simple undirected graph $G$ and every positive integer $t$ satisfy\n\n$$Z(G^{t+1})\\le 2Z(G^t)-1.$$\n\nThe graph $G^k$ has the same vertices as $G$ and joins two distinct vertices if their distance in $G$ is at most $k$. The zero forcing number $Z(H)$ is the least number of initially black vertices from which all vertices of $H$ can be colored black by repeatedly letting a black vertex force its unique white neighbor.",
+          "title": "The TxGraffiti conjecture on the zero forcing numbers of consecutive graph powers",
+          "value": "The Figure 1 graph shows that squaring a connected graph can take its zero forcing number from two to at least five, exceeding the proposed bound for consecutive powers."
+        },
+        "zh": {
+          "statement": "判断下列不等式是否对每个有限无向简单图 $G$ 和每个正整数 $t$ 成立。\n\n$$Z(G^{t+1})\\le 2Z(G^t)-1.$$\n\n图 $G^k$ 与 $G$ 有相同的顶点集，两个不同顶点相邻当且仅当它们在 $G$ 中的距离至多为 $k$。图 $H$ 的零迫数 $Z(H)$ 是使全图最终染黑所需的最少初始黑色顶点数。每一步可由一个黑色顶点将其唯一的白色邻点染黑。",
+          "title": "TxGraffiti 关于相邻图幂零迫数的猜想",
+          "value": "图 1 表明，连通图取平方后，零迫数可以从 2 增至至少 5，超过猜想对相邻图幂给出的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aida Abiad",
+          "Mary Flagg",
+          "Sina Ghasemi Nezhad",
+          "Sjanne Zeijlemaker"
+        ],
+        "locator": "arXiv:2610.03892v1, §3, p. 5, equation (2), Figure 1 and the paragraph following the figure. See §2, pp. 2–3, for definitions and the degree bound, and reference [20] for the TxGraffiti attribution.",
+        "path": "README.md",
+        "prior_credit": "The paper credits the TxGraffiti automated conjecturing program through R. Davila’s 2025 private communication. Abiad, Flagg, Ghasemi Nezhad and Zeijlemaker disprove the universal inequality at t = 1 using the graph in Figure 1. They give Z(G) = 2 and minimum degree 5 in G², so Z(G²) ≥ 5 > 3 by the minimum-degree lower bound for zero forcing, which they cite to the AIM Minimum Rank – Special Graphs Work Group [4].",
+        "revision": "6954608ac707528edac4f7becd0ce17334ae2d2b",
+        "sha256": "a98e12feb3451d91c2785bfecd061f28d161129fc367a6be21617f9da8fe8424"
+      },
+      "state": "preparing",
+      "target_digest": "97ccbfc8b303df35159b001f9b675cf02634eb8787d0f3e47078e660b1970414"
+    }
+  }
 }
